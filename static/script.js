@@ -77,6 +77,7 @@ function clearChat() {
   showBanner("");
   resizeInput();
   drawControls();
+  setMood("forgetting");
 }
 
 // Asks the backend if Ollama and the model are ready.
@@ -86,8 +87,10 @@ async function checkStatus() {
     if (!status.running) showBanner("Ollama is not running. Start the Ollama app, then check again.");
     else if (!status.model_ready) showBanner(`The model is missing. Run: ollama pull ${status.model}`);
     else showBanner("");
+    setMood(status.running && status.model_ready ? "idle" : "worried");
   } catch {
     showBanner("The chatbot server is not running. Start it again, then check again.");
+    setMood("worried");
   }
 }
 
@@ -109,6 +112,7 @@ async function readAnswer(bubble, signal) {
     const { value, done } = await reader.read();
     if (done) return;
     const log = find("#log");
+    if (!bubble.answer) setMood("talking");
     const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 80;
     bubble.answer += value;
     bubble.classList.remove("waiting");
@@ -128,6 +132,7 @@ async function sendMessage(text) {
   resizeInput();
   showBanner("");
   drawControls();
+  setMood("thinking");
   const mine = addBubble("user", question);
   const bubble = addBubble("assistant waiting", "Thinking… the first answer can take a little longer.");
   bubble.answer = "";
@@ -158,8 +163,15 @@ async function sendMessage(text) {
     resizeInput();
   }
   showBanner(problem);
+  setMood(problem ? "worried" : "idle");
   drawControls();
   find("#input").focus();
+}
+
+// Grows the text box and makes Zippet look over while you type.
+function handleTyping() {
+  resizeInput();
+  if (!controller) setMood(find("#input").value ? "listening" : "idle");
 }
 
 // Sends the message with Enter, while Shift + Enter makes a new line.
@@ -181,7 +193,7 @@ function start() {
     event.preventDefault();
     sendMessage(find("#input").value);
   });
-  find("#input").addEventListener("input", resizeInput);
+  find("#input").addEventListener("input", handleTyping);
   find("#input").addEventListener("keydown", handleKey);
   find("#stop").addEventListener("click", () => controller?.abort());
   find("#clear").addEventListener("click", clearChat);
