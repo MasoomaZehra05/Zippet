@@ -1,0 +1,68 @@
+/* Where Zippet stands. */
+aside { width: 300px; flex: none; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-right: 1px solid var(--line); }
+#robot { width: 100%; max-width: 250px; overflow: visible; }
+#robot-says { min-height: 3.2em; margin: 14px 0 0; text-align: center; color: var(--muted); }
+
+/* Zippet's own colours. */
+.shadow { fill: light-dark(#d9ccd8, #100c12); }
+.body { fill: #8d4f86; }
+.body-shade { fill: #753f70; }
+.cap { fill: #f0a35e; }
+.cap-light { fill: none; stroke: #ffd3a4; stroke-width: 8; stroke-linecap: round; }
+.mint { fill: #8fcbb0; }
+.vein { fill: none; stroke: #5b9c80; stroke-width: 4; stroke-linecap: round; }
+.cream { fill: #fff3df; }
+.brass { fill: #e6b93f; }
+.iris { fill: #35203a; }
+.shine { fill: #ffffff; }
+.shutter { fill: #f0a35e; }
+.blush { fill: #e58a93; }
+.patch { fill: #c9788f; }
+.stitches { fill: none; stroke: #fff3df; stroke-width: 3; stroke-linecap: round; }
+.sprout, .tail-wire, .arm, .leg { fill: none; stroke: #5d325a; stroke-width: 9; stroke-linecap: round; }
+.sprout { stroke: #5b9c80; }
+.spring { fill: none; stroke: #b99ab8; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.zip-tape { fill: none; stroke: #4a2547; stroke-width: 13; stroke-linecap: round; }
+.zip-teeth { fill: none; stroke: #fff3df; stroke-width: 7; stroke-dasharray: 3 4; }
+.zip-tag { stroke: #e6b93f; stroke-width: 5; stroke-linecap: round; }
+.dial-face { fill: #4a2547; }
+.dial-marks { stroke: #fff3df; stroke-width: 3; stroke-linecap: round; }
+
+/* Small movements. */
+.bob, .lid, .blink, .dial, .tail { transform-box: fill-box; }
+.bob { transform-origin: 50% 100%; animation: breathe 4s ease-in-out infinite; }
+.lid { transform-origin: 100% 80%; transition: transform 0.4s; }
+.blink { transform-origin: center; animation: blink 5.5s infinite; }
+.dial { transform-origin: center; transition: transform 0.6s; }
+.tail { transform-origin: 0 100%; animation: wag 3s ease-in-out infinite; }
+.look, .zip-pull { transition: transform 0.4s; }
+
+/* What Zippet does in each mood. */
+[data-mood="listening"] .look { transform: translate(6px, 5px); }
+[data-mood="thinking"] .look { transform: translate(-3px, -7px); }
+[data-mood="thinking"] .lid { transform: rotate(7deg) translateY(-7px); }
+[data-mood="thinking"] .dial { animation: turn 2.4s ease-in-out infinite; }
+[data-mood="talking"] .zip-pull { animation: unzip 0.9s ease-in-out infinite alternate; }
+[data-mood="talking"] .look { transform: translate(5px, 0); }
+[data-mood="forgetting"] .blink { animation: none; transform: scaleY(0.08); }
+[data-mood="forgetting"] .dial { transform: rotate(360deg); }
+[data-mood="worried"] .look { transform: translate(-4px, 6px); }
+[data-mood="worried"] .lid { transform: translateY(6px); }
+
+@keyframes breathe { 50% { transform: scale(1.015, 0.985); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
+@keyframes wag { 50% { transform: rotate(7deg); } }
+@keyframes turn { 40% { transform: rotate(210deg); } 70% { transform: rotate(120deg); } 100% { transform: rotate(360deg); } }
+@keyframes unzip { to { transform: translate(-50px, 3px); } }
+
+/* On phones Zippet becomes smaller and stands next to its words. */
+@media (max-width: 800px) {
+  aside { width: 100%; flex-direction: row; justify-content: flex-start; gap: 14px; padding: 8px 14px; border-right: 0; border-bottom: 1px solid var(--line); }
+  #robot { width: 72px; }
+  #robot-says { min-height: 0; margin: 0; text-align: left; }
+}
+
+/* Keep still for people who turned animations off. */
+@media (prefers-reduced-motion: reduce) {
+  #robot * { animation: none !important; transition: none !important; }
+}

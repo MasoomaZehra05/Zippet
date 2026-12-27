@@ -6,9 +6,65 @@
   <title>Zippet: your cyber study buddy</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/robot.css">
+  <script src="/static/robot.js" defer></script>
   <script src="/static/script.js" defer></script>
 </head>
 <body>
+  <aside>
+    <!-- Zippet, drawn from scratch: a pot-shaped robot with a zip mouth, a lock on its belly and a key for a tail. -->
+    <svg id="robot" data-mood="idle" viewBox="0 0 320 400" role="img" aria-label="Zippet, a small plum-coloured robot with a zip for a mouth">
+      <ellipse class="shadow" cx="158" cy="384" rx="92" ry="9"/>
+      <g class="bob">
+        <g class="tail">
+          <path class="tail-wire" d="M238 318 C286 322 296 284 278 262"/>
+          <path class="brass" fill-rule="evenodd" d="M278 266 L268 226 A22 22 0 1 1 284 222 L294 262 Z M263 206 a8 8 0 1 0 16 -4 a8 8 0 1 0 -16 4 Z"/>
+          <path class="brass" d="M274 250 l-13 3 l2 8 l13 -3 Z M271 238 l-9 2 l2 7 l9 -2 Z"/>
+        </g>
+        <path class="spring" d="M118 346 l-12 6 l20 5 l-20 5 l20 5 l-12 5"/>
+        <path class="mint" d="M90 382 q2 -15 22 -14 q18 0 20 14 Z"/>
+        <path class="leg" d="M200 344 v18"/>
+        <circle class="mint" cx="200" cy="368" r="15"/>
+        <circle class="cream" cx="200" cy="368" r="5"/>
+        <path class="arm" d="M72 262 C38 268 34 300 52 314"/>
+        <circle class="mint" cx="55" cy="317" r="12"/>
+        <path class="body" d="M150 132 C88 134 70 196 62 252 C52 326 98 358 156 358 C220 358 266 324 256 256 C247 196 222 130 150 132 Z"/>
+        <path class="body-shade" d="M222 172 C252 226 250 312 176 357 C236 351 264 314 256 256 C251 222 240 192 222 172 Z"/>
+        <path class="patch" d="M80 288 l26 -8 l9 25 l-27 9 Z"/>
+        <path class="stitches" d="M78 296 l8 -3 M84 311 l8 -3 M92 280 l3 8 M108 300 l8 -3 M99 304 l3 8"/>
+        <g class="lid">
+          <path class="sprout" d="M176 84 C172 58 190 40 208 48 C222 56 212 74 200 66"/>
+          <path class="mint" d="M84 138 C52 134 40 108 46 90 C68 92 88 106 96 128 Z"/>
+          <path class="vein" d="M54 98 C66 108 76 118 86 130"/>
+          <path class="body-shade" d="M232 122 l24 -22 l8 8 l-22 26 Z"/>
+          <ellipse class="mint" cx="264" cy="98" rx="20" ry="13" transform="rotate(48 264 98)"/>
+          <path class="cap" d="M70 172 C74 108 116 78 168 80 C224 84 250 124 252 172 Q237 188 221 173 Q206 189 190 173 Q175 189 160 173 Q144 189 129 173 Q114 189 99 173 Q84 187 70 172 Z"/>
+          <path class="cap-light" d="M96 140 C106 116 124 104 146 100"/>
+        </g>
+        <g class="blink">
+          <circle class="cream" cx="124" cy="218" r="35"/>
+          <g class="look"><circle class="iris" cx="129" cy="220" r="22"/><circle class="shine" cx="121" cy="211" r="7"/><circle class="shine" cx="138" cy="229" r="3"/></g>
+        </g>
+        <g class="blink">
+          <circle class="cream" cx="204" cy="221" r="22"/>
+          <g class="look"><circle class="iris" cx="206" cy="225" r="13"/><circle class="shine" cx="201" cy="222" r="4"/></g>
+          <path class="shutter" d="M182 218 A22 22 0 0 1 226 218 Q204 209 182 218 Z"/>
+        </g>
+        <ellipse class="blush" cx="91" cy="256" rx="11" ry="6"/>
+        <ellipse class="blush" cx="230" cy="254" rx="10" ry="6"/>
+        <path class="zip-tape" d="M138 262 Q168 276 196 260"/>
+        <path class="zip-teeth" d="M138 262 Q168 276 196 260"/>
+        <g class="zip-pull"><rect class="brass" x="190" y="254" width="11" height="12" rx="3"/><path class="zip-tag" d="M196 266 v9"/></g>
+        <circle class="cream" cx="164" cy="315" r="29"/>
+        <g class="dial"><circle class="dial-face" cx="164" cy="315" r="21"/><path class="dial-marks" d="M164 297 v6 M164 327 v6 M146 315 h6 M176 315 h6"/><circle class="brass" cx="164" cy="315" r="7"/></g>
+        <path class="brass" d="M159 282 h10 l-5 9 Z"/>
+        <path class="arm wave" d="M250 280 C276 292 280 316 262 328"/>
+        <circle class="mint" cx="260" cy="329" r="12"/>
+      </g>
+    </svg>
+    <p id="robot-says" aria-live="polite">Hi, I'm Zippet. My lips are zipped.</p>
+  </aside>
+
   <main>
     <header>
       <h1>Zippet <small>Your cyber study buddy</small></h1>
