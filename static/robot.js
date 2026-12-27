@@ -1,10 +1,11 @@
 // What Zippet says in each mood.
 const ROBOT_LINES = {
-  idle: "Hi, I'm Zippet. My lips are zipped.",
+  idle: "Hi, I'm Zippet! Ask me about cybersecurity, or let me quiz you. I never save our chats.",
   listening: "I'm listening…",
-  thinking: "Let me turn the dial on that…",
+  thinking: "Scanning my circuits…",
   talking: "Here's what I know.",
-  forgetting: "All gone. What chat?",
+  finished: "Does that help? Ask me more, or try a quiz.",
+  forgetting: "Memory wiped. What chat?",
   worried: "Hmm, something is stuck.",
 };
 let robotTimer = null;

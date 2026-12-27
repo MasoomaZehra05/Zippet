@@ -1,15 +1,15 @@
-/* Colours for light and dark screens. */
+/* The page is always dark. */
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#f5f1f4, #1b161e);
-  --panel: light-dark(#ffffff, #27202b);
-  --text: light-dark(#2e2233, #f0e9ef);
-  --muted: light-dark(#6d5d71, #b5a5b8);
-  --line: light-dark(#dfd4de, #42364a);
-  --accent: light-dark(#6b3a70, #f2b487);
-  --on-accent: light-dark(#ffffff, #33202f);
-  --mine: light-dark(#ecdfeb, #43314a);
-  --warn: light-dark(#fde6cd, #523721);
+  color-scheme: dark;
+  --bg: #1b161e;
+  --panel: #27202b;
+  --text: #f0e9ef;
+  --muted: #b5a5b8;
+  --line: #42364a;
+  --accent: #f2b487;
+  --on-accent: #33202f;
+  --mine: #43314a;
+  --warn: #523721;
 }
 
 /* Basic page setup. */

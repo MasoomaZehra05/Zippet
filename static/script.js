@@ -163,7 +163,7 @@ async function sendMessage(text) {
     resizeInput();
   }
   showBanner(problem);
-  setMood(problem ? "worried" : "idle");
+  setMood(problem ? "worried" : "finished");
   drawControls();
   find("#input").focus();
 }
@@ -171,7 +171,9 @@ async function sendMessage(text) {
 // Grows the text box and makes Zippet look over while you type.
 function handleTyping() {
   resizeInput();
-  if (!controller) setMood(find("#input").value ? "listening" : "idle");
+  if (controller) return;
+  if (find("#input").value) setMood("listening");
+  else setMood(messages.length ? "finished" : "idle");
 }
 
 // Sends the message with Enter, while Shift + Enter makes a new line.
