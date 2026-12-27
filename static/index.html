@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zippet: your cyber study buddy</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Zippet <small>Your cyber study buddy</small></h1>
+      <div class="modes" role="group" aria-label="Study mode">
+        <button data-mode="explain" aria-pressed="true">Explain</button>
+        <button data-mode="quiz" aria-pressed="false">Quiz me</button>
+      </div>
+      <button id="clear">Clear chat</button>
+    </header>
+
+    <div id="banner" role="alert" hidden>
+      <span></span>
+      <button id="retry">Check again</button>
+    </div>
+
+    <div id="log">
+      <section id="welcome">
+        <h2>What are you studying today?</h2>
+        <p>Ask about a topic, or switch to Quiz me to test yourself.</p>
+        <div class="ideas">
+          <button>What is phishing?</button>
+          <button>How does a firewall work?</button>
+          <button>Hashing vs encryption</button>
+        </div>
+      </section>
+      <div id="messages"></div>
+    </div>
+
+    <form id="form" autocomplete="off">
+      <textarea id="input" rows="1" maxlength="4000" placeholder="Type a question" aria-label="Your message" autocomplete="off"></textarea>
+      <button id="send" class="primary">Send</button>
+      <button id="stop" type="button" hidden>Stop</button>
+    </form>
+    <p class="note">No account, no saved chats. Close or refresh this tab and the chat is gone. Answers can be wrong, so check important facts.</p>
+  </main>
+</body>
+</html>

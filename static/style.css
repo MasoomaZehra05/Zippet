@@ -1,0 +1,74 @@
+/* Colours for light and dark screens. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f5f1f4, #1b161e);
+  --panel: light-dark(#ffffff, #27202b);
+  --text: light-dark(#2e2233, #f0e9ef);
+  --muted: light-dark(#6d5d71, #b5a5b8);
+  --line: light-dark(#dfd4de, #42364a);
+  --accent: light-dark(#6b3a70, #f2b487);
+  --on-accent: light-dark(#ffffff, #33202f);
+  --mine: light-dark(#ecdfeb, #43314a);
+  --warn: light-dark(#fde6cd, #523721);
+}
+
+/* Basic page setup. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  height: 100dvh;
+  display: flex;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+}
+button, textarea { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  padding: 8px 14px;
+}
+button:disabled { opacity: 0.5; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.primary, .modes [aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: transparent;
+}
+
+/* The chat side of the page. */
+main { flex: 1; min-width: 0; display: flex; flex-direction: column; max-width: 860px; margin: 0 auto; padding: 0 24px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+h1 { font-size: 1.3rem; line-height: 1.25; margin: 0 auto 0 0; }
+h1 small { display: block; font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+.modes { display: flex; gap: 6px; }
+#banner { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: var(--warn); padding: 10px 16px; border-radius: 10px; margin-top: 12px; }
+#log { flex: 1; overflow-y: auto; padding: 24px 0; }
+#welcome h2 { font-size: 1.7rem; line-height: 1.25; margin: 5vh 0 6px; }
+#welcome p { color: var(--muted); margin: 0; }
+.ideas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+/* Chat messages. */
+.message { margin: 0 0 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.message.user { background: var(--mine); padding: 10px 16px; border-radius: 14px; width: fit-content; max-width: 85%; margin-left: auto; }
+.message.waiting { color: var(--muted); }
+.message code { font-family: Consolas, monospace; background: var(--mine); padding: 1px 5px; border-radius: 4px; }
+
+/* The box where you type. */
+form { display: flex; gap: 10px; align-items: flex-end; }
+textarea { flex: 1; min-width: 0; resize: none; min-height: 48px; max-height: 160px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+form button { min-height: 48px; }
+.note { font-size: 0.82rem; color: var(--muted); margin: 10px 0 14px; }
+
+/* Small screens. */
+@media (max-width: 800px) {
+  body { flex-direction: column; }
+  main { width: 100%; min-height: 0; padding: 0 14px; }
+  header { padding: 10px 0; }
+  h1 { width: 100%; }
+  #log { padding: 16px 0; }
+  #welcome h2 { font-size: 1.4rem; margin-top: 0; }
+}
