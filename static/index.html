@@ -12,57 +12,69 @@
 </head>
 <body>
   <aside>
-    <!-- Zippet, drawn from scratch: a pot-shaped robot with a zip mouth, a lock on its belly and a key for a tail. -->
-    <svg id="robot" data-mood="idle" viewBox="0 0 320 400" role="img" aria-label="Zippet, a small plum-coloured robot with a zip for a mouth">
-      <ellipse class="shadow" cx="158" cy="384" rx="92" ry="9"/>
-      <g class="bob">
-        <g class="tail">
-          <path class="tail-wire" d="M238 318 C286 322 296 284 278 262"/>
-          <path class="brass" fill-rule="evenodd" d="M278 266 L268 226 A22 22 0 1 1 284 222 L294 262 Z M263 206 a8 8 0 1 0 16 -4 a8 8 0 1 0 -16 4 Z"/>
-          <path class="brass" d="M274 250 l-13 3 l2 8 l13 -3 Z M271 238 l-9 2 l2 7 l9 -2 Z"/>
+    <!-- Zippet, an original hovering robot with a camera eye, a pixel eye, a zip for a mouth and a key on its cable. -->
+    <svg id="robot" data-mood="idle" viewBox="0 0 320 400" role="img" aria-label="Zippet, a small hovering violet robot with a camera eye, a pixel eye and a zip for a mouth">
+      <ellipse class="shadow" cx="158" cy="386" rx="70" ry="7"/>
+      <ellipse class="hover-ring" cx="158" cy="362" rx="46" ry="8"/>
+      <ellipse class="hover-ring late" cx="158" cy="372" rx="30" ry="5"/>
+      <g class="float">
+        <g class="cable">
+          <path class="wire" d="M206 318 C256 344 296 318 282 282"/>
+          <path class="metal" fill-rule="evenodd" d="M276 286 L276 250 L262 242 L262 218 L276 206 L292 206 L304 218 L304 242 L290 250 L290 286 Z M276 220 h14 v14 h-14 Z"/>
+          <path class="metal" d="M264 262 h13 v7 h-13 Z M268 274 h9 v7 h-9 Z"/>
         </g>
-        <path class="spring" d="M118 346 l-12 6 l20 5 l-20 5 l20 5 l-12 5"/>
-        <path class="mint" d="M90 382 q2 -15 22 -14 q18 0 20 14 Z"/>
-        <path class="leg" d="M200 344 v18"/>
-        <circle class="mint" cx="200" cy="368" r="15"/>
-        <circle class="cream" cx="200" cy="368" r="5"/>
-        <path class="arm" d="M72 262 C38 268 34 300 52 314"/>
-        <circle class="mint" cx="55" cy="317" r="12"/>
-        <path class="body" d="M150 132 C88 134 70 196 62 252 C52 326 98 358 156 358 C220 358 266 324 256 256 C247 196 222 130 150 132 Z"/>
-        <path class="body-shade" d="M222 172 C252 226 250 312 176 357 C236 351 264 314 256 256 C251 222 240 192 222 172 Z"/>
-        <path class="patch" d="M80 288 l26 -8 l9 25 l-27 9 Z"/>
-        <path class="stitches" d="M78 296 l8 -3 M84 311 l8 -3 M92 280 l3 8 M108 300 l8 -3 M99 304 l3 8"/>
-        <g class="lid">
-          <path class="sprout" d="M176 84 C172 58 190 40 208 48 C222 56 212 74 200 66"/>
-          <path class="mint" d="M84 138 C52 134 40 108 46 90 C68 92 88 106 96 128 Z"/>
-          <path class="vein" d="M54 98 C66 108 76 118 86 130"/>
-          <path class="body-shade" d="M232 122 l24 -22 l8 8 l-22 26 Z"/>
-          <ellipse class="mint" cx="264" cy="98" rx="20" ry="13" transform="rotate(48 264 98)"/>
-          <path class="cap" d="M70 172 C74 108 116 78 168 80 C224 84 250 124 252 172 Q237 188 221 173 Q206 189 190 173 Q175 189 160 173 Q144 189 129 173 Q114 189 99 173 Q84 187 70 172 Z"/>
-          <path class="cap-light" d="M96 140 C106 116 124 104 146 100"/>
+
+        <path class="shell" d="M112 254 L206 254 Q221 256 218 272 L202 326 Q197 344 179 344 L139 344 Q121 344 116 326 L100 272 Q97 256 112 254 Z"/>
+        <path class="shell-dark" d="M186 254 L206 254 Q221 256 218 272 L202 326 Q197 344 179 344 L164 344 Q186 330 190 300 Z"/>
+        <path class="trace" d="M112 276 h18 l8 10 M118 300 h16 M124 322 h14 l8 -8"/>
+        <circle class="node" cx="112" cy="276" r="3"/><circle class="node" cx="118" cy="300" r="3"/><circle class="node" cx="124" cy="322" r="3"/>
+        <path class="screen" d="M160 270 L184 284 V312 L160 326 L136 312 V284 Z"/>
+        <circle class="core-ring" cx="160" cy="298" r="17"/>
+        <path class="glow" d="M160 288 a6 6 0 0 1 3.5 11 l2.5 9 h-12 l2.5 -9 a6 6 0 0 1 3.5 -11 Z"/>
+
+        <g class="hand left"><circle class="pearl" cx="83" cy="298" r="7"/><path class="pearl" d="M53 286 h30 v18 q0 13 -10 13 q-5 0 -5 -5 q0 5 -5 5 q-10 0 -10 -13 Z"/><rect class="wrist" x="51" y="276" width="34" height="13" rx="5"/><path class="cuff" d="M59 282.5 h18"/></g>
+        <g class="hand right"><circle class="pearl" cx="231" cy="298" r="7"/><path class="pearl" d="M231 286 h30 v18 q0 13 -10 13 q-5 0 -5 -5 q0 5 -5 5 q-10 0 -10 -13 Z"/><rect class="wrist" x="229" y="276" width="34" height="13" rx="5"/><path class="cuff" d="M237 282.5 h18"/></g>
+
+        <g class="head">
+          <path class="arm-joint" d="M214 84 L232 50 L256 40"/>
+          <circle class="metal" cx="232" cy="50" r="6"/>
+          <circle class="signal-light" cx="258" cy="39" r="8"/>
+          <path class="signal" d="M270 26 q9 11 3 25 M281 18 q15 18 5 41"/>
+          <path class="fin" d="M36 124 h26 M32 140 h30 M32 156 h30 M36 172 h26 M42 188 h22"/>
+          <path class="shell" d="M92 76 L214 70 Q232 69 240 84 L262 128 Q266 136 266 146 L264 218 Q262 246 234 250 L104 258 Q74 258 67 232 L52 146 Q50 134 56 124 L74 88 Q80 77 92 76 Z"/>
+          <path class="shell-dark" d="M214 70 Q232 69 240 84 L262 128 Q266 136 266 146 L264 218 Q262 246 234 250 L212 251 Q238 220 238 160 Q238 110 214 70 Z"/>
+          <path class="edge" d="M80 104 Q86 88 100 87 L150 84"/>
+          <path class="trace" d="M172 72 V88 L184 98 H206 M152 73 V92 L144 100 H128"/>
+          <circle class="node" cx="206" cy="98" r="3.5"/><circle class="node" cx="128" cy="100" r="3.5"/>
+          <path class="screen" d="M96 116 L228 110 Q242 110 244 124 L247 168 Q247 183 232 184 L98 192 Q82 192 80 177 L76 136 Q75 118 96 116 Z"/>
+
+          <g class="lens">
+            <circle class="pearl" cx="117" cy="154" r="40"/>
+            <circle class="screen" cx="117" cy="154" r="33"/>
+            <circle class="lens-ring" cx="117" cy="154" r="28"/>
+            <g class="look">
+              <circle class="iris" cx="117" cy="154" r="20"/>
+              <path class="blades" d="M117 134 L125 149 M134 144 L122 160 M134 164 L117 163 M117 174 L109 159 M100 164 L112 148 M100 144 L117 145"/>
+              <circle class="screen" cx="117" cy="154" r="9"/>
+              <circle class="shine" cx="109" cy="145" r="5.5"/>
+            </g>
+          </g>
+
+          <g class="pixels">
+            <path class="px round" d="M195 124h8v8h-8z M205 124h8v8h-8z M185 134h8v8h-8z M195 134h8v8h-8z M205 134h8v8h-8z M215 134h8v8h-8z M185 144h8v8h-8z M195 144h8v8h-8z M205 144h8v8h-8z M215 144h8v8h-8z M185 154h8v8h-8z M195 154h8v8h-8z M205 154h8v8h-8z M215 154h8v8h-8z M195 164h8v8h-8z M205 164h8v8h-8z"/>
+            <path class="px happy" d="M200 134h8v8h-8z M190 144h8v8h-8z M210 144h8v8h-8z M180 154h8v8h-8z M220 154h8v8h-8z"/>
+            <path class="px shut" d="M180 149h8v8h-8z M190 149h8v8h-8z M200 149h8v8h-8z M210 149h8v8h-8z M220 149h8v8h-8z"/>
+            <path class="px cross" d="M185 129h8v8h-8z M215 129h8v8h-8z M195 139h8v8h-8z M205 139h8v8h-8z M195 149h8v8h-8z M205 149h8v8h-8z M185 159h8v8h-8z M215 159h8v8h-8z"/>
+            <g class="px dots"><rect x="182" y="144" width="10" height="10"/><rect x="199" y="144" width="10" height="10"/><rect x="216" y="144" width="10" height="10"/></g>
+          </g>
+
+          <path class="zip-tape" d="M96 222 Q166 238 238 212"/>
+          <path class="zip-teeth" d="M96 222 Q166 238 238 212"/>
+          <g class="zip-pull"><path class="metal" d="M224 206 l15 -5 l5 15 l-15 5 Z"/><path class="zip-tag" d="M237 219 l4 12"/></g>
         </g>
-        <g class="blink">
-          <circle class="cream" cx="124" cy="218" r="35"/>
-          <g class="look"><circle class="iris" cx="129" cy="220" r="22"/><circle class="shine" cx="121" cy="211" r="7"/><circle class="shine" cx="138" cy="229" r="3"/></g>
-        </g>
-        <g class="blink">
-          <circle class="cream" cx="204" cy="221" r="22"/>
-          <g class="look"><circle class="iris" cx="206" cy="225" r="13"/><circle class="shine" cx="201" cy="222" r="4"/></g>
-          <path class="shutter" d="M182 218 A22 22 0 0 1 226 218 Q204 209 182 218 Z"/>
-        </g>
-        <ellipse class="blush" cx="91" cy="256" rx="11" ry="6"/>
-        <ellipse class="blush" cx="230" cy="254" rx="10" ry="6"/>
-        <path class="zip-tape" d="M138 262 Q168 276 196 260"/>
-        <path class="zip-teeth" d="M138 262 Q168 276 196 260"/>
-        <g class="zip-pull"><rect class="brass" x="190" y="254" width="11" height="12" rx="3"/><path class="zip-tag" d="M196 266 v9"/></g>
-        <circle class="cream" cx="164" cy="315" r="29"/>
-        <g class="dial"><circle class="dial-face" cx="164" cy="315" r="21"/><path class="dial-marks" d="M164 297 v6 M164 327 v6 M146 315 h6 M176 315 h6"/><circle class="brass" cx="164" cy="315" r="7"/></g>
-        <path class="brass" d="M159 282 h10 l-5 9 Z"/>
-        <path class="arm wave" d="M250 280 C276 292 280 316 262 328"/>
-        <circle class="mint" cx="260" cy="329" r="12"/>
       </g>
     </svg>
-    <p id="robot-says" aria-live="polite">Hi, I'm Zippet. My lips are zipped.</p>
+    <p id="robot-says" aria-live="polite">Hi, I'm Zippet! Ask me about cybersecurity, or let me quiz you. I never save our chats.</p>
   </aside>
 
   <main>
